@@ -110,6 +110,6 @@ public class WeaponListener implements Listener {
 
         p.setVelocity(direction.multiply(power));
         p.playSound(p.getLocation(), Sound.ENTITY_ENDER_DRAGON_FLAP, 1f, 1.2f);
-        p.getWorld().playEffect(p.getLocation(), Effect.SMOKE, 0);
+        p.getWorld().playEffect(p.getLocation(), Effect.SMOKE_SHOOT, 0);
     }
 }
