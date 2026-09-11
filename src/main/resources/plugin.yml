@@ -1,0 +1,14 @@
+name: NullSMP
+description: A Minecraft plugin for Null Network SMP.
+version: '1.0-SNAPSHOT'
+main: dev.ethantw.nullsmp.NullSMP
+api-version: '1.21.11'
+authors: [ Ethan ]
+website: https://ethantw.dev
+depend:
+  - ProtocolLib
+  - Citizens
+  - packetevents
+  - LuckPerms
+  - PlaceholderAPI
+  - PremiumVanish
