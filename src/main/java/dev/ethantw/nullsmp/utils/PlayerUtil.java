@@ -35,7 +35,7 @@ public class PlayerUtil {
             s.teleport(eyeLoc.add(direction));
             s.setCustomName("GunBullet");
             s.setGravity(false);
-            s.setVelocity(direction.multiply(500));
+            s.setVelocity(direction.multiply(5));
         });
 
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ARROW_SHOOT, 1f, 1.5f);

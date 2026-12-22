@@ -7,9 +7,9 @@ import dev.ethantw.nullsmp.utils.IPTrackerUtil;
 import dev.ethantw.nullsmp.utils.LuckPermsUtil;
 import dev.ethantw.nullsmp.utils.MessageUtil;
 import dev.ethantw.nullsmp.utils.PlayerUtil;
-import dev.iiahmed.disguise.Disguise;
-import dev.iiahmed.disguise.DisguiseManager;
-import dev.iiahmed.disguise.SkinAPI;
+//import dev.iiahmed.disguise.Disguise;
+//import dev.iiahmed.disguise.DisguiseManager;
+//import dev.iiahmed.disguise.SkinAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -61,34 +61,34 @@ public class PlayerJoinQuitListener implements Listener {
         ipTrackerUtil.ipsConfig.set(playerName, ipList);
         ipTrackerUtil.save();
 
-        if (nick != null) {
-            e.setJoinMessage("§8[§d+§8] " + prefix + nick + suffix);
-            p.sendActionBar("§d» §f歡迎回來 " + prefix + nick + suffix + " §d«");
-
-            Bukkit.getScheduler().runTaskAsynchronously(NullSMP.getInstance(), () -> {
-                UUID skinUUID;
-                try {
-                    skinUUID = playerUtil.getUUID(nick);
-                } catch (Exception ex) {
-                    skinUUID = null;
-                }
-
-                final UUID finalSkinUUID = (skinUUID != null) ? skinUUID : p.getUniqueId();
-
-                Bukkit.getScheduler().runTask(NullSMP.getInstance(), () -> {
-                    if (!p.isOnline()) return;
-
-                    Disguise d = Disguise.builder()
-                            .setName(nick)
-                            .setSkin(SkinAPI.MOJANG, finalSkinUUID)
-                            .build();
-
-                    DisguiseManager.getProvider().disguise(p, d);
-                    p.setMetadata("nicked", new FixedMetadataValue(NullSMP.getInstance(), true));
-                });
-            });
-            return;
-        }
+//        if (nick != null) {
+//            e.setJoinMessage("§8[§d+§8] " + prefix + nick + suffix);
+//            p.sendActionBar("§d» §f歡迎回來 " + prefix + nick + suffix + " §d«");
+//
+//            Bukkit.getScheduler().runTaskAsynchronously(NullSMP.getInstance(), () -> {
+//                UUID skinUUID;
+//                try {
+//                    skinUUID = playerUtil.getUUID(nick);
+//                } catch (Exception ex) {
+//                    skinUUID = null;
+//                }
+//
+//                final UUID finalSkinUUID = (skinUUID != null) ? skinUUID : p.getUniqueId();
+//
+//                Bukkit.getScheduler().runTask(NullSMP.getInstance(), () -> {
+//                    if (!p.isOnline()) return;
+//
+//                    Disguise d = Disguise.builder()
+//                            .setName(nick)
+//                            .setSkin(SkinAPI.MOJANG, finalSkinUUID)
+//                            .build();
+//
+//                    DisguiseManager.getProvider().disguise(p, d);
+//                    p.setMetadata("nicked", new FixedMetadataValue(NullSMP.getInstance(), true));
+//                });
+//            });
+//            return;
+//        }
 
         if (p.hasPlayedBefore()) {
             e.setJoinMessage("§8[§a+§8] " + prefix + p.getDisplayName() + suffix);

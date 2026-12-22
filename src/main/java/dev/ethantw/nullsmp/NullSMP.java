@@ -3,18 +3,18 @@ package dev.ethantw.nullsmp;
 import com.github.retrooper.packetevents.PacketEvents;
 import dev.ethantw.nullsmp.constants.Messages;
 import dev.ethantw.nullsmp.managers.*;
-import dev.ethantw.nullsmp.patch.GsitPatch;
+//import dev.ethantw.nullsmp.patch.GsitPatch;
 import dev.ethantw.nullsmp.tasks.PlayerUpdateTask;
 import dev.ethantw.nullsmp.utils.*;
-import dev.iiahmed.disguise.DisguiseManager;
+//import dev.iiahmed.disguise.DisguiseManager;
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
-import top.nontage.jniil.agent.JNIILBootstrap;
-import top.nontage.jniil.injector.functional.FunctionalInjector;
-import top.nontage.jniil.injector.functional.MethodInfo;
-import top.nontage.jvmcontext.JvmContext;
+//import top.nontage.jniil.agent.JNIILBootstrap;
+//import top.nontage.jniil.injector.functional.FunctionalInjector;
+//import top.nontage.jniil.injector.functional.MethodInfo;
+//import top.nontage.jvmcontext.JvmContext;
 import top.nontage.nontagelib.command.NontageCommandLoader;
 import top.nontage.nontagelib.listener.ListenerRegister;
 
@@ -40,7 +40,7 @@ public final class NullSMP extends JavaPlugin {
     private GameManager gameManager;
     private DataManager dataManager;
     private CombatTagManager combatTagManager;
-    private DiscordManager discordManager;
+//    private DiscordManager discordManager;
     private ConfigManager configManager;
     private EconomyManager economyManager;
 
@@ -60,15 +60,15 @@ public final class NullSMP extends JavaPlugin {
         sendDevMessage();
     }
 
-    private void initJNIIL() {
-        JNIILBootstrap.install(JNIILBootstrap.MODE.NATIVE);
-        System.out.println("Init JNIIL");
-        try {
-            new FunctionalInjector().inject(new GsitPatch());
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
+//    private void initJNIIL() {
+//        JNIILBootstrap.install(JNIILBootstrap.MODE.NATIVE);
+//        System.out.println("Init JNIIL");
+//        try {
+//            new FunctionalInjector().inject(new GsitPatch());
+//        } catch (Exception e) {
+//            throw new RuntimeException(e);
+//        }
+//    }
 
     @Override
     public void onDisable() {
@@ -94,11 +94,11 @@ public final class NullSMP extends JavaPlugin {
         aceUtil = new AceUtil();
         botUtil = new BotUtil();
         crashUtil = new CrashUtil();
-        discordManager = new DiscordManager(this);
-        String discordToken = getConfig().getString("discord.token");
-        if (discordToken != null && !discordToken.isEmpty()) {
-            discordManager.initialize(discordToken);
-        }
+//        discordManager = new DiscordManager(this);
+//        String discordToken = getConfig().getString("discord.token");
+//        if (discordToken != null && !discordToken.isEmpty()) {
+//            discordManager.initialize(discordToken);
+//        }
         this.getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");
         placeHolderManager = new PlaceHolderManager(this);
         economyManager = new EconomyManager(this);
@@ -106,8 +106,8 @@ public final class NullSMP extends JavaPlugin {
     }
 
     private void hookDependencies() {
-        // DisguiseManager.initialize(this, true);
-        // getLogger().info("ModernDisguise hooked");
+//        DisguiseManager.initialize(this, true);
+//        getLogger().info("ModernDisguise hooked");
 
         PacketEvents.getAPI().init();
         getLogger().info("PacketEvents hooked");
@@ -117,9 +117,9 @@ public final class NullSMP extends JavaPlugin {
 
     private void shutdownServices() {
         try {
-            if (discordManager != null) {
-                discordManager.shutdown();
-            }
+//            if (discordManager != null) {
+//                discordManager.shutdown();
+//            }
             if (playerBlockingUtil != null) {
                 playerBlockingUtil.save();
             }
@@ -245,9 +245,9 @@ public final class NullSMP extends JavaPlugin {
         return nickUtil;
     }
 
-    public DiscordManager getDiscordManager() {
-        return discordManager;
-    }
+//    public DiscordManager getDiscordManager() {
+//        return discordManager;
+//    }
 
     public static NickUtil nick() {
         return instance.nickUtil;

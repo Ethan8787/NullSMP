@@ -29,7 +29,7 @@ public class SnowballUtil {
                 Entity entity = manager.getEntityFromID(e.getPlayer().getWorld(), entityId);
 
                 if (entity instanceof Snowball && entity.getScoreboardTags().contains("gunbullet_invisible")) {
-                    e.setCancelled(true);
+//                    e.setCancelled(true);
                 }
             }
         };

@@ -10,7 +10,7 @@
 //import top.nontage.nontagelib.annotations.CommandInfo;
 //import top.nontage.nontagelib.command.NontageCommand;
 //
-////todo: Fix nick not working properly
+//todo: Fix nick not working properly
 //@CommandInfo(name = "unnick", permission = "useful.nick.use", description = "Remove nickname", override = true)
 //public class UnnickCommand implements NontageCommand {
 //

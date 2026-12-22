@@ -58,7 +58,7 @@ public class WeaponListener implements Listener {
         if (hit == null) return;
         if (hit instanceof EnderDragonPart part) {
             EnderDragon dragon = part.getParent();
-            dragon.damage(40.0, p);
+            dragon.damage(15.0, p);
             return;
         }
         if (hit instanceof EnderCrystal crystal) {
@@ -72,7 +72,7 @@ public class WeaponListener implements Listener {
             double targetHeight = target.getHeight();
             double relativeY = hitY - targetY;
             boolean isHeadshot = relativeY > targetHeight * 0.70;
-            double damage = isHeadshot ? 40 : 10;
+            double damage = isHeadshot ? 15 : 7.5;
             target.damage(damage, p);
             target.setNoDamageTicks(0);
             target.getWorld().spawnParticle(Particle.CRIT, target.getLocation().add(0, targetHeight / 2, 0), 10, 0.1, 0.1, 0.1, 0.1);
@@ -104,7 +104,7 @@ public class WeaponListener implements Listener {
 
         Vector direction = new Vector(
                 -Math.sin(Math.toRadians(yaw)) * Math.cos(Math.toRadians(pitch)),
-                -Math.sin(Math.toRadians(pitch)),
+                power / 5,
                 Math.cos(Math.toRadians(yaw)) * Math.cos(Math.toRadians(pitch))
         );
 

@@ -17,7 +17,7 @@
 //
 //import java.util.UUID;
 //
-////todo: Fix nick not working properly
+//todo: Fix nick not working properly
 //@CommandInfo(name = "nick", permission = "useful.nick.use", description = "Change nickname", override = true)
 //public class NickCommand implements NontageCommand {
 //
